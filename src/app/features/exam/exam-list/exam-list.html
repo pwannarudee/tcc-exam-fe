@@ -1,0 +1,26 @@
+<div class="exam-list-container">
+  <div class="exam-header">IT 08-1</div>
+
+  <div class="exam-body">
+    <a routerLink="/exam/add" class="btn-add">เพิ่มข้อสอบ</a>
+
+    @for (q of questions(); track q.id) {
+      <div class="question-block">
+        <div class="question-title">
+          <span class="question-number">{{ q.questionNumber }}. {{ q.questionText }}</span>
+          <button class="btn-delete" (click)="removeQuestion(q.id)">ลบ</button>
+        </div>
+        @for (choice of q.choices; track choice.number) {
+          <label class="choice">
+            <input type="radio" [name]="'q' + q.id" disabled />
+            {{ choice.choiceText }}
+          </label>
+        }
+      </div>
+    }
+
+    @if (questions().length === 0) {
+      <p class="empty-text">ยังไม่มีข้อสอบ กดปุ่ม "เพิ่มข้อสอบ" เพื่อเริ่มต้น</p>
+    }
+  </div>
+</div>

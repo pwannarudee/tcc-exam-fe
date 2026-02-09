@@ -1,0 +1,55 @@
+<div class="exam-form-container">
+  <div class="exam-header">IT 08-2</div>
+
+  <div class="exam-body">
+    <div class="form-row">
+      <label>คำถาม</label>
+      <input type="text" [(ngModel)]="questionText" [class.input-error]="submitted && !questionText.trim()" />
+    </div>
+    @if (submitted && !questionText.trim()) {
+      <div class="error-text">กรุณากรอกคำถาม</div>
+    }
+    <div class="form-row">
+      <label>คำตอบ 1</label>
+      <input type="text" [(ngModel)]="choice1" [class.input-error]="submitted && !choice1.trim()" />
+    </div>
+    @if (submitted && !choice1.trim()) {
+      <div class="error-text">กรุณากรอกคำตอบ 1</div>
+    }
+    <div class="form-row">
+      <label>คำตอบ 2</label>
+      <input type="text" [(ngModel)]="choice2" [class.input-error]="submitted && !choice2.trim()" />
+    </div>
+    @if (submitted && !choice2.trim()) {
+      <div class="error-text">กรุณากรอกคำตอบ 2</div>
+    }
+    <div class="form-row">
+      <label>คำตอบ 3</label>
+      <input type="text" [(ngModel)]="choice3" [class.input-error]="submitted && !choice3.trim()" />
+    </div>
+    @if (submitted && !choice3.trim()) {
+      <div class="error-text">กรุณากรอกคำตอบ 3</div>
+    }
+    <div class="form-row">
+      <label>คำตอบ 4</label>
+      <input type="text" [(ngModel)]="choice4" [class.input-error]="submitted && !choice4.trim()" />
+    </div>
+    @if (submitted && !choice4.trim()) {
+      <div class="error-text">กรุณากรอกคำตอบ 4</div>
+    }
+
+    <div class="form-actions">
+      <button class="btn-save" (click)="save()">บันทึก</button>
+      <button class="btn-cancel" (click)="cancel()">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+@if (errorMessage) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <p class="modal-message">{{ errorMessage }}</p>
+      <button class="modal-btn" (click)="closeModal()">ตกลง</button>
+    </div>
+  </div>
+}
